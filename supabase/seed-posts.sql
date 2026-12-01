@@ -1,6 +1,6 @@
 -- 자동 생성 파일: node scripts/posts-to-sql.mts > supabase/seed-posts.sql
 -- 적용: supabase db query --remote --yes --file supabase/seed-posts.sql   여러 번 실행해도 안전하다.
--- 발행 시각이 정해진 원고만 담는다. 대기열(TBD) 원고는 GitHub Actions(.github/workflows/publish-post.yml)가 12시간마다 1편씩 발행한다.
+-- 발행 시각이 정해진 원고만 담는다. 대기열(TBD) 원고는 scripts/publish-next.mts 로 직접 발행한다.
 -- 같은 slug 가 있으면 원고 내용으로 덮어쓴다. 연재 글은 관리자 화면이 아니라 content/posts/*.md 에서 고칠 것.
 insert into public.posts (slug, title, excerpt, content, thumbnail, category, tags, published, created_at, updated_at) values
 ('논문이란-무엇인가', '논문이란 무엇인가: 리포트와 무엇이 다를까', '논문은 새로운 질문에 근거로 답하고 그 과정을 남이 검증할 수 있게 공개하는 글입니다. 리포트와의 차이, 논문이 갖춰야 할 4가지 조건을 처음 쓰는 사람 기준으로 정리했습니다.', '"논문을 써야 하는데 어디서부터 시작해야 할지 모르겠다"는 고민은 대부분 **논문이 정확히 어떤 글인지** 모르는 데서 시작합니다. ''논문 작성'' 시리즈는 논문을 처음 쓰는 사람을 위해 기초부터 하나씩 설명합니다. 첫 글에서는 논문이 무엇인지, 수업 시간에 쓰던 리포트와 무엇이 다른지부터 정리합니다.
@@ -3538,7 +3538,46 @@ STAR의 핵심입니다. **내가 직접 한 일**과 **왜 그렇게 했는지*
 
 - 장기 후기는 **시간이 지나야 보이는** 내구성, 성능 변화, 유지비, 사용 빈도를 알려 줍니다.
 - 받은 날부터 **짧게 기록**하고, 같은 각도의 사진으로 변화를 남기세요.
-- 결론은 "**다시 산다면?**"에 대한 솔직한 답입니다.', '/images/posts/055/thumb.png', '상품 리뷰 작성', array['상품 리뷰 작성', '장기 사용 후기', '내구성', '사용 후기', '리뷰 업데이트']::text[], true, '2026-12-01T14:26:00+09:00'::timestamptz, '2026-12-01T14:26:00+09:00'::timestamptz)
+- 결론은 "**다시 산다면?**"에 대한 솔직한 답입니다.', '/images/posts/055/thumb.png', '상품 리뷰 작성', array['상품 리뷰 작성', '장기 사용 후기', '내구성', '사용 후기', '리뷰 업데이트']::text[], true, '2026-12-01T14:26:00+09:00'::timestamptz, '2026-12-01T14:26:00+09:00'::timestamptz),
+('글쓰기-퇴고-소리내어읽기', '소리 내어 읽으며 퇴고하는 법', '다 쓴 글을 눈으로만 보면 괜찮아 보여도, 소리 내어 읽으면 어색한 곳이 들립니다. 소리 내어 읽기는 특별한 기술이 아니에요. 귀와 입이 글의 문제를 찾아 줍니다. 표시한 곳만 고쳐도 훨씬 읽기 좋아져요. 오늘 바로 한 문단부터 연습해 보세요.', '![서론 - cup of coffee near MacBook Pro](https://images.unsplash.com/photo-1497032628192-86f99bcd76bc?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTQ5NzU1fDB8MXxzZWFyY2h8MXx8bm90ZWJvb2slMjBjb2ZmZWUlMjBkZXNrfGVufDF8MHx8fDE3OTYxMDUyNzV8MA&ixlib=rb-4.1.0&q=80&w=1080)
+
+*사진: [ian dooley](https://unsplash.com/@sadswim?utm_source=easy_writing_blog&utm_medium=referral) / [Unsplash](https://unsplash.com/?utm_source=easy_writing_blog&utm_medium=referral)*
+
+> **오늘의 주제** 소리 내어 읽기와 표시, 짧은 문장으로 다시 쓰기가 퇴고를 쉽게 만든다.
+
+다 쓴 글을 눈으로만 보면 괜찮아 보입니다. 그런데 소리 내어 읽어 보면 이상한 곳이 바로 귀에 들어옵니다. 말이 꼬이거나 숨이 차는 문장이 들려요. 같은 단어를 세 번 쓴 것도 금방 알아차립니다. 그래서 소리 내어 읽기는 초보 글쓴이에게 좋은 퇴고 방법입니다. 어려운 프로그램이 필요 없어요. 오늘 바로 시작할 수 있습니다. 이 글은 소리 내어 읽기로 퇴고를 쉽게 하는 세 가지 방법을 알려 드립니다. 먼저 소리 내어 읽기, 다음 어색한 곳 표시하기, 마지막은 짧게 고치기입니다.
+
+## 소리 내어 읽어 보기
+
+![소리 내어 읽어 보기 - gray pen](https://images.unsplash.com/photo-1566939028087-c4be299e0593?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTQ5NzU1fDB8MXxzZWFyY2h8MXx8cmVhZCUyMGFsb3VkJTIwYm9vayUyMHBlbnxlbnwxfDB8fHwxNzk2MTA1Mjc1fDA&ixlib=rb-4.1.0&q=80&w=1080)
+
+*사진: [JK Sloan](https://unsplash.com/@jksloan?utm_source=easy_writing_blog&utm_medium=referral) / [Unsplash](https://unsplash.com/?utm_source=easy_writing_blog&utm_medium=referral)*
+
+글을 다 쓰면 소리 내어 읽어 보세요. 눈으로 볼 때 놓친 반복어가 들립니다. 예를 들어 ‘나는 갔다. 그리고 나는 봤다.’처럼 같은 말이 겹치면 어색하게 들려요. 이때 문장 부호보다 쉼을 살피며 읽으세요. 숨이 차면 문장이 길다는 신호입니다. 처음에는 천천히 읽으세요. 내용 이해보다 소리 확인이 목적입니다. 이상한 부분은 연필로 동그라미 쳐 두세요. 다 읽고 나서 표시한 곳만 보면 됩니다. 소리 내어 읽기만 해도 고칠 곳이 보입니다.
+
+## 어색한 곳 표시하기
+
+![어색한 곳 표시하기 - black and silver retractable pen on blank book](https://images.unsplash.com/photo-1501618669935-18b6ecb13d6d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTQ5NzU1fDB8MXxzZWFyY2h8MXx8aGlnaGxpZ2h0JTIwcGVuJTIwbm90ZWJvb2t8ZW58MXwwfHx8MTc5NjEwNTI3NXww&ixlib=rb-4.1.0&q=80&w=1080)
+
+*사진: [Mike Tinnion](https://unsplash.com/@m15ky?utm_source=easy_writing_blog&utm_medium=referral) / [Unsplash](https://unsplash.com/?utm_source=easy_writing_blog&utm_medium=referral)*
+
+소리 내어 읽으며 걸리는 곳을 표시하세요. 표시 기준은 세 가지입니다. 같은 말 반복, 주어와 서술어가 멀어진 문장, 뜻이 안 통하는 연결입니다. 예를 들어 ‘비가 와서 우산을 챙겼고, 그래서 좋았다.’는 연결이 어색합니다. 이때 ‘비가 와서 우산을 챙겼다. 덕분에 젖지 않았다.’처럼 나눠 보세요. 표시한 문장은 바로 고치지 말고 한곳에 모아 둡니다. 그래야 같은 실수를 반복하지 않습니다. 연필, 형광펜, 메모 앱 모두 괜찮습니다. 중요한 건 표시를 미루지 않는 일입니다.
+
+## 짧게 다시 쓰기
+
+![짧게 다시 쓰기 - white ruled paper](https://images.unsplash.com/photo-1532153354457-5fbe1a3bb0b4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTQ5NzU1fDB8MXxzZWFyY2h8MXx8c2hvcnQlMjBzZW50ZW5jZSUyMHBhcGVyfGVufDF8MHx8fDE3OTYxMDUyNzZ8MA&ixlib=rb-4.1.0&q=80&w=1080)
+
+*사진: [Annie Spratt](https://unsplash.com/@anniespratt?utm_source=easy_writing_blog&utm_medium=referral) / [Unsplash](https://unsplash.com/?utm_source=easy_writing_blog&utm_medium=referral)*
+
+표시한 문장은 짧게 다시 씁니다. 한 문장에 한 생각만 남기세요. 긴 문장은 둘로 나누고, 안 되는 말은 빼세요. 예를 들어 ‘나는 어제 친구를 만나서 밥을 먹었고 영화도 봤다.’는 너무 깁니다. ‘나는 어제 친구를 만났다. 함께 밥을 먹고 영화를 봤다.’로 나눠 보세요. 이렇게 고치면 읽는 사람이 따라 오기 쉬워집니다. 고친 뒤에는 다시 소리 내어 읽어 보세요. 새 문장이 또 어색할 수 있습니다. 퇴고는 한 번에 끝나지 않습니다. 하루 지나 다시 읽으면 새 문제가 보입니다.
+
+## 소리 내어 읽기, 퇴고의 시작
+
+![소리 내어 읽기, 퇴고의 시작 - white table lamp](https://images.unsplash.com/photo-1570974802254-4b0ad1a755f5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTQ5NzU1fDB8MXxzZWFyY2h8MXx8ZXZlbmluZyUyMGRlc2slMjBsYW1wJTIwYm9va3xlbnwxfDB8fHwxNzk2MTA1Mjc2fDA&ixlib=rb-4.1.0&q=80&w=1080)
+
+*사진: [Brina Blum](https://unsplash.com/@brina_blum?utm_source=easy_writing_blog&utm_medium=referral) / [Unsplash](https://unsplash.com/?utm_source=easy_writing_blog&utm_medium=referral)*
+
+다 쓴 글을 눈으로만 보며 끝냈나요? 이제 소리 내어 읽기 해 보세요. 입이 걸리는 곳이 글 고쳐야 할 곳입니다. 소리 내어 읽기, 표시하기, 짧게 고치기만 해도 글이 한층 매끄러워져요. 오늘 쓴 글 하나를 골라 바로 시작해 보세요. 처음부터 완벽할 필요는 없습니다. 한 문장씩 소리 내면 충분합니다. 그 작은 습관이 퇴고를 어렵지 않은 일로 바꿔 줍니다. 소리 내어 읽기는 글을 대하는 태도를 바꿔 줍니다. 눈으로 보는 글에서 귀로 듣는 글로 만드는 첫걸음입니다.', 'https://images.unsplash.com/photo-1497032628192-86f99bcd76bc?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTQ5NzU1fDB8MXxzZWFyY2h8MXx8bm90ZWJvb2slMjBjb2ZmZWUlMjBkZXNrfGVufDF8MHx8fDE3OTYxMDUyNzV8MA&ixlib=rb-4.1.0&q=80&w=1080', '글쓰기 기초', array['글쓰기 기초', '퇴고', '소리내어읽기', '글쓰기기초', '문장고치기']::text[], true, '2026-12-01T15:07:56+09:00'::timestamptz, '2026-12-01T15:07:56+09:00'::timestamptz)
 on conflict (slug) do update set
   title = excluded.title,
   excerpt = excluded.excerpt,
