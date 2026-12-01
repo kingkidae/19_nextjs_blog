@@ -8,6 +8,6 @@ import { upsertSql } from "./upsert-sql.mts";
 const posts = readPosts().filter((p) => p.publishAt);
 console.log(`-- 자동 생성 파일: node scripts/posts-to-sql.mts > supabase/seed-posts.sql
 -- 적용: supabase db query --remote --yes --file supabase/seed-posts.sql   여러 번 실행해도 안전하다.
--- 발행 시각이 정해진 원고만 담는다. 대기열(TBD) 원고는 GitHub Actions(.github/workflows/publish-post.yml)가 12시간마다 1편씩 발행한다.
+-- 발행 시각이 정해진 원고만 담는다. 대기열(TBD) 원고는 scripts/publish-next.mts 로 직접 발행한다.
 -- 같은 slug 가 있으면 원고 내용으로 덮어쓴다. 연재 글은 관리자 화면이 아니라 content/posts/*.md 에서 고칠 것.
 ${upsertSql(posts)}`);

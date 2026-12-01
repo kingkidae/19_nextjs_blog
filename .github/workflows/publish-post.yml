@@ -1,12 +1,12 @@
-# 12시간마다(09:00, 21:00 KST) EXAONE 으로 새 글 1편을 쓰고, Unsplash/Pixabay 사진을 붙여 발행한다.
+# 8시간마다(01:00, 09:00, 17:00 KST) EXAONE 으로 새 글 1편을 쓰고, Unsplash/Pixabay 사진을 붙여 발행한다.
 # 카테고리는 마지막 발행 글 다음 카테고리로 돌아가며 고른다. (scripts/generate-post.mts)
 #
 # 필요한 저장소 Secrets (Settings → Secrets and variables → Actions):
 #   EXAONE_API_KEY      (필수) EXAONE API Platform 키. 발급 후 30일만 유효하므로 만료 전에 새 키로 바꿔 넣을 것.
 #   UNSPLASH_ACCESS_KEY (필수 권장) Unsplash API Access Key. 사진은 Unsplash 를 먼저 찾는다.
 #   PIXABAY_API_KEY     (선택) Unsplash 에서 못 찾을 때 Pixabay 에서 받아 저장소에 저장한다.
-#   SUPABASE_DB_URL     (필수) Supabase 대시보드 → Connect → "Session pooler" 연결 문자열 (비밀번호 포함).
-#                        GitHub 러너는 IPv6 를 쓰지 못하므로 Direct connection 이 아니라 Session pooler 를 쓴다.
+#   SUPABASE_URL        (필수) https://<프로젝트>.supabase.co
+#   SUPABASE_SECRET_KEY (필수) Supabase 서비스(secret) 키. REST API 로 글을 저장한다 (DB 비밀번호 불필요).
 #   REVALIDATE_URL      (선택) 배포된 사이트의 https://도메인/api/revalidate
 #   REVALIDATE_SECRET   (선택) 위 엔드포인트의 비밀값. 배포 환경변수 REVALIDATE_SECRET 과 같은 값.
 #                        둘 다 없으면 사이트 갱신 호출을 건너뛴다 (ISR 로 1시간 안에 반영).
@@ -14,7 +14,7 @@ name: Publish next post
 
 on:
   schedule:
-    - cron: "0 0,12 * * *" # UTC 00:00, 12:00 = KST 09:00, 21:00 (GitHub 사정에 따라 몇 분 늦을 수 있음)
+    - cron: "0 0,8,16 * * *" # UTC 00:00, 08:00, 16:00 = KST 09:00, 17:00, 01:00 (GitHub 사정에 따라 몇 분 늦을 수 있음)
   workflow_dispatch:
     inputs:
       category:
@@ -34,22 +34,24 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: 24 # .mts/.ts 스크립트를 그대로 실행 (타입 제거 기본 지원)
 
       - name: Check secrets
         env:
           EXAONE_API_KEY: ${{ secrets.EXAONE_API_KEY }}
-          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
           UNSPLASH_ACCESS_KEY: ${{ secrets.UNSPLASH_ACCESS_KEY }}
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
         run: |
           missing=""
           [ -z "$EXAONE_API_KEY" ] && missing="$missing EXAONE_API_KEY"
-          [ -z "$SUPABASE_DB_URL" ] && missing="$missing SUPABASE_DB_URL"
+          [ -z "$SUPABASE_URL" ] && missing="$missing SUPABASE_URL"
+          [ -z "$SUPABASE_SECRET_KEY" ] && missing="$missing SUPABASE_SECRET_KEY"
           [ -z "$UNSPLASH_ACCESS_KEY$PIXABAY_API_KEY" ] && missing="$missing UNSPLASH_ACCESS_KEY(또는 PIXABAY_API_KEY)"
           if [ -n "$missing" ]; then
             echo "::error::저장소 Secret 이 없습니다:$missing. 워크플로 파일 맨 위 설명을 참고하세요."
@@ -67,11 +69,10 @@ jobs:
 
       - name: Write to database
         env:
-          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
-          SQL_FILE: ${{ steps.next.outputs.sql }}
-        run: |
-          command -v psql >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq postgresql-client)
-          psql "$SUPABASE_DB_URL" -v ON_ERROR_STOP=1 -q -f "$SQL_FILE"
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+          SLUG: ${{ steps.next.outputs.slug }}
+        run: node scripts/upsert-rest.mts
 
       - name: Commit post
         env:

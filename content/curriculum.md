@@ -1,7 +1,7 @@
 # 연재 계획: 쉽게 쓰는 글쓰기
 
 > 2026-12-01: 001~025 는 모두 공개됨 (아래 표의 날짜는 원래 예약 계획).
-> 이후 글은 **자동 생성**: GitHub Actions(`.github/workflows/publish-post.yml`)가 12시간마다(09:00, 21:00 KST)
+> 이후 글은 **자동 생성**: GitHub Actions(`.github/workflows/publish-post.yml`)가 8시간마다(09:00, 17:00, 01:00 KST)
 > `scripts/generate-post.mts` 로 EXAONE 에게 글을 쓰게 하고, Unsplash(없으면 Pixabay) 사진을 붙여 발행한다.
 > 카테고리는 마지막 발행 글의 다음 카테고리로 돌아간다.
 > 026~055 (손으로 쓴 원고 30편)는 2026-12-01 에 모두 공개됨.

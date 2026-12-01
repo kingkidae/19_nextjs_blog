@@ -8,7 +8,7 @@
 // tags: 태그1, 태그2
 // excerpt: 검색 결과에 나올 요약
 // thumbnail: /images/posts/001/thumb.png   ← node scripts/make-thumbnails.mts 가 만든다
-// publish_at: TBD                           ← 발행 대기열. GitHub Actions 가 12시간마다 번호 순으로 1편씩 발행하며 시각을 채운다
+// publish_at: TBD                           ← 발행 대기열. scripts/publish-next.mts 가 번호 순으로 1편씩 시각을 채운다
 //             (2026-12-02T09:00:00+09:00 처럼 직접 시각을 적으면 그 시각에 공개되는 예약 발행)
 // ---
 // 본문 Markdown (## 소제목, ### 하위 소제목, ![이미지 설명](/images/posts/001/그림.svg))

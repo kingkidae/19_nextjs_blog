@@ -1,5 +1,5 @@
 // EXAONE 으로 글 1편을 쓰고, Unsplash(없으면 Pixabay)에서 섹션별 사진을 붙여 원고(content/posts/NNN-slug.md)로 저장한다.
-// GitHub Actions(.github/workflows/publish-post.yml)가 12시간마다 실행한다. DB 반영과 커밋은 워크플로가 한다.
+// GitHub Actions(.github/workflows/publish-post.yml)가 8시간마다 실행한다. DB 반영과 커밋은 워크플로가 한다.
 //
 // 사용: node --env-file=.env scripts/generate-post.mts [--dry-run]
 //   --dry-run: 글과 사진 검색만 하고 파일·다운로드 집계·DB 를 건드리지 않는다 (결과 원고를 화면에 출력)
