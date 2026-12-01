@@ -25,11 +25,15 @@ export const findCategory = (slug: string) => CATEGORIES.find((c) => categorySlu
 export const isCategory = (name: string): name is CategoryName => CATEGORIES.some((c) => c.name === name);
 export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 
-// next/image 허용 호스트: Supabase Storage + IMAGE_HOSTS
+// next/image 허용 호스트: Unsplash(자동 발행 글) + Supabase Storage + IMAGE_HOSTS
 export const IMAGE_HOSTS = [
+  "images.unsplash.com",
   ...(process.env.SUPABASE_URL ? [new URL(process.env.SUPABASE_URL).hostname] : []),
   ...(process.env.IMAGE_HOSTS ?? "").split(",").map((h) => h.trim()).filter(Boolean),
 ];
+
+// Unsplash 규정상 사진은 API 가 준 주소로 직접 링크해야 하므로 Next 이미지 최적화(우리 서버 경유)를 쓰지 않는다
+export const mustHotlink = (src: string) => src.startsWith("https://images.unsplash.com/");
 
 export const postPath = (slug: string) => `/blog/${encodeURIComponent(slug)}`;
 export const categoryPath = (category: string) => `/category/${encodeURIComponent(categorySlug(category))}`;

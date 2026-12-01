@@ -1,17 +1,27 @@
 # 연재 계획: 쉽게 쓰는 글쓰기
 
-> 2026-12-01: 준비한 25편을 모두 즉시 공개함 (아래 표의 날짜는 원래 예약 계획). 새 글은 publish_at 을 미래로 두면 그 시각에 자동 공개된다.
+> 2026-12-01: 001~025 는 모두 공개됨 (아래 표의 날짜는 원래 예약 계획).
+> 이후 글은 **자동 생성**: GitHub Actions(`.github/workflows/publish-post.yml`)가 12시간마다(09:00, 21:00 KST)
+> `scripts/generate-post.mts` 로 EXAONE 에게 글을 쓰게 하고, Unsplash(없으면 Pixabay) 사진을 붙여 발행한다.
+> 카테고리는 마지막 발행 글의 다음 카테고리로 돌아간다.
+> 026~055 (손으로 쓴 원고 30편)는 2026-12-01 에 모두 공개됨.
 
-카테고리를 번갈아 가며 매일 1편씩 발행한다. 각 카테고리는 "시작하는 법 → 바로 써먹는 핵심 기술" 순서로 기초부터 쌓는다.
-원고: `content/posts/NNN-slug.md` (발행 시각은 각 원고의 `publish_at`). 카테고리 목록: `lib/site.ts` 의 `CATEGORIES`.
+원고: `content/posts/NNN-slug.md`. 카테고리 목록: `lib/site.ts` 의 `CATEGORIES`.
 
-## 작업 순서
+## 자동 생성 글
 
-1. 원고 작성 → `content/posts/NNN-slug.md`
-2. 도해가 필요하면 `scripts/make-diagrams.mts` 에 데이터 추가 후 `node scripts/make-diagrams.mts`
-3. `node scripts/make-thumbnails.mts` (썸네일)
-4. `node scripts/posts-to-sql.mts > supabase/seed-posts.sql` (검사 포함)
-5. `supabase db query --remote --yes --file supabase/seed-posts.sql` (글 반영. 스키마 변경은 `supabase db push --remote`)
+- 구성: 서론(사진·오늘의 주제·글) / 본론 3개(사진·소제목·글) / 결론(사진·제목·글), 글은 각 200~300자, 서론과 결론에 같은 주제어(수미쌍관)
+- 필자 페르소나와 문체 규칙, 금지 표현: `scripts/generate-post.mts` 의 `SYSTEM`, `BANNED`
+- 미리 보기: `node --env-file=.env scripts/generate-post.mts --dry-run` (파일·DB 를 건드리지 않음)
+- 바로 1편 발행: GitHub Actions 탭 → "Publish next post" → Run workflow (카테고리 지정 가능)
+
+## 손으로 쓴 원고를 발행하려면
+
+1. `node scripts/make-thumbnails.mts` — **반드시 이 PC 에서** (GitHub 러너에는 한글 글꼴이 없음)
+2. `node scripts/check-bold.mts`, `node scripts/publish-next.mts --dry-run` (검사)
+3. `node scripts/publish-next.mts` 로 다음 대기 원고의 시각을 정한 뒤 `posts-to-sql` → `supabase db query` 로 반영
+
+이미 발행한 글을 고쳤다면: `node scripts/posts-to-sql.mts > supabase/seed-posts.sql` 후 `supabase db query --remote --yes --file supabase/seed-posts.sql`. 스키마 변경은 `supabase db push --remote`.
 
 ## 발행 일정 (12월)
 

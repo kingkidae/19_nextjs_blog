@@ -4,7 +4,7 @@ import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
 import Markdown from "@/components/Markdown";
 import { getPost, getPublishedPosts, getRedirectSlug } from "@/lib/posts";
-import { absoluteUrl, categoryPath, decodeParam, formatDate, postPath, SITE_NAME } from "@/lib/site";
+import { absoluteUrl, categoryPath, decodeParam, formatDate, mustHotlink, postPath, SITE_NAME } from "@/lib/site";
 
 export const revalidate = 3600;
 
@@ -104,6 +104,7 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
           <Image
             src={post.thumbnail}
             alt={post.title}
+            unoptimized={mustHotlink(post.thumbnail)}
             width={1200}
             height={675}
             priority

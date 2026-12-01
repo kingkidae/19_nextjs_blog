@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { PostSummary } from "@/lib/posts";
-import { categoryPath, formatDate, postPath } from "@/lib/site";
+import { categoryPath, formatDate, mustHotlink, postPath } from "@/lib/site";
 
 // 목록 카드. 제목은 h2 (목록 페이지의 h1 은 페이지 제목)
 export default function PostCard({ post }: { post: PostSummary }) {
@@ -12,6 +12,7 @@ export default function PostCard({ post }: { post: PostSummary }) {
           <Image
             src={post.thumbnail}
             alt={post.title}
+            unoptimized={mustHotlink(post.thumbnail)}
             width={448}
             height={252}
             sizes="(min-width: 640px) 224px, 100vw"
