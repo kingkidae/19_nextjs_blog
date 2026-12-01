@@ -54,9 +54,10 @@ for each row execute function public.posts_before_write();
 alter table public.posts enable row level security;
 alter table public.slug_redirects enable row level security;
 
+-- 예약 발행: created_at 이 미래인 공개 글은 그 시각이 될 때까지 숨긴다 (WordPress 예약 발행과 같은 방식)
 drop policy if exists "public read published" on public.posts;
 create policy "public read published" on public.posts
-  for select using (published = true);
+  for select using (published = true and created_at <= now());
 
 drop policy if exists "admin all posts" on public.posts;
 create policy "admin all posts" on public.posts

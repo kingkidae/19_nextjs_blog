@@ -66,7 +66,8 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
     description: post.excerpt,
     image: post.thumbnail ? [absoluteUrl(post.thumbnail)] : undefined,
     datePublished: post.created_at,
-    dateModified: post.updated_at,
+    // 예약 글을 발행 전에 고치면 updated_at 이 발행일보다 앞설 수 있다
+    dateModified: post.updated_at > post.created_at ? post.updated_at : post.created_at,
     author: { "@type": "Organization", name: SITE_NAME, url: absoluteUrl("/") },
     publisher: { "@type": "Organization", name: SITE_NAME, url: absoluteUrl("/") },
     mainEntityOfPage: { "@type": "WebPage", "@id": url },
@@ -90,7 +91,7 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
           <h1 className="mt-2 text-2xl font-bold leading-snug sm:text-4xl">{post.title}</h1>
           <p className="mt-3 text-sm text-muted">
             <time dateTime={post.created_at}>{formatDate(post.created_at)}</time>
-            {post.updated_at.slice(0, 10) !== post.created_at.slice(0, 10) && (
+            {post.updated_at.slice(0, 10) > post.created_at.slice(0, 10) && (
               <>
                 {" · 수정 "}
                 <time dateTime={post.updated_at}>{formatDate(post.updated_at)}</time>
