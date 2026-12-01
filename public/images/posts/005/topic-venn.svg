@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <style>
+    text { font-family: 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif; fill: #111827; }
+    .b { font-weight: 700; } .m { fill: #4b5563; } .c { text-anchor: middle; }
+    .chip { fill: #f1f5f9; stroke: #cbd5e1; stroke-width: 2; }
+  </style>
+  <rect width="1200" height="675" fill="#ffffff"/>
+  <text x="600" y="62" font-size="36" class="b c">좋은 연구 주제가 나오는 곳</text>
+
+  <circle cx="480" cy="290" r="195" fill="#3b82f6" fill-opacity="0.16" stroke="#3b82f6" stroke-width="3"/>
+  <circle cx="720" cy="290" r="195" fill="#f59e0b" fill-opacity="0.16" stroke="#f59e0b" stroke-width="3"/>
+
+  <text x="395" y="258" font-size="28" class="b c">내가</text>
+  <text x="395" y="294" font-size="28" class="b c">궁금한 것</text>
+  <text x="395" y="334" font-size="20" class="m c">지치지 않을 관심사</text>
+
+  <text x="815" y="258" font-size="28" class="b c">학계가 아직</text>
+  <text x="815" y="294" font-size="28" class="b c">모르는 것</text>
+  <text x="815" y="334" font-size="20" class="m c">선행연구의 빈틈</text>
+
+  <text x="600" y="280" font-size="26" class="b c">좋은</text>
+  <text x="600" y="314" font-size="26" class="b c">연구 주제</text>
+
+  <text x="600" y="530" font-size="22" class="m c">두 원을 만나게 해 주는 5가지 통로</text>
+  <g font-size="22">
+    <rect x="50" y="552" width="200" height="54" rx="27" class="chip"/><text x="150" y="587" class="c">경험·관심</text>
+    <rect x="275" y="552" width="200" height="54" rx="27" class="chip"/><text x="375" y="587" class="c">후속 연구 제안</text>
+    <rect x="500" y="552" width="200" height="54" rx="27" class="chip"/><text x="600" y="587" class="c">최신·리뷰 논문</text>
+    <rect x="725" y="552" width="200" height="54" rx="27" class="chip"/><text x="825" y="587" class="c">현장의 문제</text>
+    <rect x="950" y="552" width="200" height="54" rx="27" class="chip"/><text x="1050" y="587" class="c">공개 데이터</text>
+  </g>
+</svg>

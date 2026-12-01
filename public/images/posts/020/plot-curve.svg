@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <style>
+    text { font-family: 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif; fill: #111827; }
+    .b { font-weight: 700; } .m { fill: #4b5563; } .c { text-anchor: middle; }
+  </style>
+  <rect width="1200" height="675" fill="#ffffff"/>
+  <text x="600" y="64" font-size="34" class="b c">소설 플롯의 5단계: 긴장은 절정까지 오른다</text>
+
+  <!-- 축 -->
+  <line x1="80" y1="560" x2="1130" y2="560" stroke="#cbd5e1" stroke-width="2"/>
+  <line x1="80" y1="560" x2="80" y2="110" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="96" y="128" font-size="18" class="m">긴장감</text>
+  <text x="1126" y="545" font-size="18" class="m" style="text-anchor:end">이야기 진행 →</text>
+
+  <!-- 긴장 곡선: 발단(낮음) → 전개 → 위기 → 절정(최고) → 결말(하강) -->
+  <path d="M120 510 C 260 500, 330 440, 420 400 S 600 300, 690 250 S 820 140, 860 140 S 960 300, 1080 470"
+        fill="none" stroke="#7c3aed" stroke-width="6" stroke-linecap="round"/>
+  <g fill="#7c3aed">
+    <circle cx="150" cy="507" r="10"/>
+    <circle cx="420" cy="400" r="10"/>
+    <circle cx="690" cy="250" r="10"/>
+    <circle cx="860" cy="140" r="12"/>
+    <circle cx="1060" cy="445" r="10"/>
+  </g>
+
+  <text x="150" y="470" font-size="26" class="b c">발단</text>
+  <text x="150" y="604" font-size="18" class="m c">인물과 배경 소개</text>
+  <text x="150" y="630" font-size="18" class="m c">사건의 씨앗</text>
+
+  <text x="400" y="360" font-size="26" class="b c">전개</text>
+  <text x="400" y="604" font-size="18" class="m c">갈등이 생기고</text>
+  <text x="400" y="630" font-size="18" class="m c">점점 커진다</text>
+
+  <text x="660" y="212" font-size="26" class="b c">위기</text>
+  <text x="660" y="604" font-size="18" class="m c">일이 꼬이고</text>
+  <text x="660" y="630" font-size="18" class="m c">선택을 강요받는다</text>
+
+  <text x="860" y="108" font-size="26" class="b c" style="fill:#7c3aed">절정</text>
+  <text x="860" y="604" font-size="18" class="m c">갈등이 정면으로</text>
+  <text x="860" y="630" font-size="18" class="m c">부딪쳐 터진다</text>
+
+  <text x="1086" y="430" font-size="26" class="b">결말</text>
+  <text x="1060" y="604" font-size="18" class="m c">갈등이 풀리고</text>
+  <text x="1060" y="630" font-size="18" class="m c">인물이 달라진다</text>
+</svg>

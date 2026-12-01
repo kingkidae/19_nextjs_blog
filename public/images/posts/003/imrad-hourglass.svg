@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <style>
+    text { font-family: 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif; fill: #111827; }
+    .b { font-weight: 700; } .m { fill: #4b5563; } .c { text-anchor: middle; }
+    .link { stroke: #94a3b8; stroke-width: 2; stroke-dasharray: 6 6; }
+  </style>
+  <rect width="1200" height="675" fill="#ffffff"/>
+  <text x="600" y="62" font-size="36" class="b c">IMRaD는 모래시계 모양이다</text>
+
+  <!-- 서론: 넓게 시작해 좁아진다 -->
+  <path d="M120 100 H720 L530 250 H310 Z" fill="#dbeafe"/>
+  <text x="420" y="160" font-size="32" class="b c">서론</text>
+  <text x="420" y="196" font-size="20" class="m c">넓은 배경 → 연구 질문</text>
+  <!-- 방법, 결과: 가장 좁고 구체적 -->
+  <rect x="310" y="262" width="220" height="96" fill="#bfdbfe"/>
+  <text x="420" y="306" font-size="30" class="b c">방법</text>
+  <text x="420" y="338" font-size="19" class="m c">실제로 한 일</text>
+  <rect x="310" y="370" width="220" height="96" fill="#93c5fd"/>
+  <text x="420" y="414" font-size="30" class="b c">결과</text>
+  <text x="420" y="446" font-size="19" class="c" style="fill:#1e3a8a">해석 없이 사실만</text>
+  <!-- 논의: 다시 넓어진다 -->
+  <path d="M310 478 H530 L720 628 H120 Z" fill="#dbeafe"/>
+  <text x="420" y="556" font-size="32" class="b c">논의</text>
+  <text x="420" y="592" font-size="20" class="m c">결과 → 분야 전체의 의미</text>
+
+  <!-- 각 부분이 답하는 질문 -->
+  <line x1="640" y1="175" x2="780" y2="175" class="link"/>
+  <line x1="540" y1="310" x2="780" y2="310" class="link"/>
+  <line x1="540" y1="418" x2="780" y2="418" class="link"/>
+  <line x1="640" y1="553" x2="780" y2="553" class="link"/>
+  <text x="800" y="166" font-size="28" class="b">왜 이 연구를 했나?</text>
+  <text x="800" y="198" font-size="20" class="m">Introduction</text>
+  <text x="800" y="301" font-size="28" class="b">어떻게 연구했나?</text>
+  <text x="800" y="333" font-size="20" class="m">Methods</text>
+  <text x="800" y="409" font-size="28" class="b">무엇을 발견했나?</text>
+  <text x="800" y="441" font-size="20" class="m">Results</text>
+  <text x="800" y="544" font-size="28" class="b">그래서 무슨 의미인가?</text>
+  <text x="800" y="576" font-size="20" class="m">Discussion</text>
+</svg>

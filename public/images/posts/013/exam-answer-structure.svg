@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <style>
+    text { font-family: 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif; fill: #111827; }
+    .b { font-weight: 700; } .m { fill: #4b5563; } .c { text-anchor: middle; } .w { fill: #ffffff; }
+  </style>
+  <rect width="1200" height="675" fill="#ffffff"/>
+  <text x="600" y="64" font-size="34" class="b c">논술 답안의 기본 구조</text>
+  <rect x="50" y="110" width="337.3333333333333" height="330" rx="20" fill="#eff6ff" stroke="#bfdbfe" stroke-width="2"/>
+  <circle cx="218.66666666666666" cy="162" r="26" fill="#1d4ed8"/><text x="218.66666666666666" y="172" font-size="26" class="b c w">1</text>
+  <text x="218.66666666666666" y="236" font-size="28" class="b c">서론</text>
+  <text x="218.66666666666666" y="268" font-size="18" class="c" style="fill:#1d4ed8">분량 약 15%</text>
+  <text x="218.66666666666666" y="320" font-size="22" class="m c">문제의 핵심과</text>
+  <text x="218.66666666666666" y="354" font-size="22" class="m c">내 입장을 밝힌다</text>
+  <path d="M395.3333333333333 267 h14 v-10 l14 18 l-14 18 v-10 h-14 z" fill="#1d4ed8"/>
+  <rect x="431.3333333333333" y="110" width="337.3333333333333" height="330" rx="20" fill="#eff6ff" stroke="#bfdbfe" stroke-width="2"/>
+  <circle cx="600" cy="162" r="26" fill="#1d4ed8"/><text x="600" y="172" font-size="26" class="b c w">2</text>
+  <text x="600" y="236" font-size="28" class="b c">본론</text>
+  <text x="600" y="268" font-size="18" class="c" style="fill:#1d4ed8">분량 약 70%</text>
+  <text x="600" y="320" font-size="22" class="m c">근거와 제시문으로</text>
+  <text x="600" y="354" font-size="22" class="m c">입장을 논증한다</text>
+  <path d="M776.6666666666666 267 h14 v-10 l14 18 l-14 18 v-10 h-14 z" fill="#1d4ed8"/>
+  <rect x="812.6666666666666" y="110" width="337.3333333333333" height="330" rx="20" fill="#eff6ff" stroke="#bfdbfe" stroke-width="2"/>
+  <circle cx="981.3333333333333" cy="162" r="26" fill="#1d4ed8"/><text x="981.3333333333333" y="172" font-size="26" class="b c w">3</text>
+  <text x="981.3333333333333" y="236" font-size="28" class="b c">결론</text>
+  <text x="981.3333333333333" y="268" font-size="18" class="c" style="fill:#1d4ed8">분량 약 15%</text>
+  <text x="981.3333333333333" y="320" font-size="22" class="m c">논지를 정리하고</text>
+  <text x="981.3333333333333" y="354" font-size="22" class="m c">의의를 덧붙인다</text>
+  <rect x="50" y="470" width="1100" height="130" rx="20" fill="#1d4ed8"/>
+  <text x="600" y="528" font-size="27" class="b c w">분량 비율은 출발점일 뿐, 문제의 요구가 먼저다</text>
+  <text x="600" y="570" font-size="21" class="c" style="fill:#dbeafe">논제가 묻는 것과 글자 수 조건을 반드시 먼저 확인</text>
+</svg>

@@ -1,4 +1,5 @@
 import { cache } from "react";
+import { CATEGORIES } from "./site";
 import { supabase } from "./supabase";
 
 export type Post = {
@@ -49,7 +50,12 @@ export async function getCategories(): Promise<{ name: string; updatedAt: string
   for (const { category, updated_at } of data) {
     if (!latest.has(category) || latest.get(category)! < updated_at) latest.set(category, updated_at);
   }
-  return [...latest].map(([name, updatedAt]) => ({ name, updatedAt })).sort((a, b) => a.name.localeCompare(b.name, "ko"));
+  // CATEGORIES 에 정한 순서대로 (목록에 없는 이름은 뒤로)
+  const order = (name: string) => {
+    const i = CATEGORIES.findIndex((c) => c.name === name);
+    return i === -1 ? CATEGORIES.length : i;
+  };
+  return [...latest].map(([name, updatedAt]) => ({ name, updatedAt })).sort((a, b) => order(a.name) - order(b.name));
 }
 
 // generateMetadata 와 페이지가 같은 요청에서 한 번만 조회하도록 cache

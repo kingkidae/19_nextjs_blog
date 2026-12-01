@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <style>
+    text { font-family: 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif; fill: #111827; }
+    .b { font-weight: 700; } .m { fill: #4b5563; } .w { fill: #ffffff; } .c { text-anchor: middle; }
+  </style>
+  <rect width="1200" height="675" fill="#ffffff"/>
+  <text x="600" y="88" font-size="40" class="b c">논문을 이루는 세 가지 핵심</text>
+
+  <g>
+    <rect x="60" y="150" width="320" height="270" rx="22" fill="#eff6ff" stroke="#bfdbfe" stroke-width="2"/>
+    <circle cx="220" cy="210" r="30" fill="#1d4ed8"/><text x="220" y="221" font-size="30" class="b c w">1</text>
+    <text x="220" y="295" font-size="28" class="b c">아직 답이 없는 질문</text>
+    <text x="220" y="345" font-size="22" class="m c">교과서에 정리되지 않은,</text>
+    <text x="220" y="377" font-size="22" class="m c">새로 알아낼 것</text>
+  </g>
+  <g>
+    <rect x="440" y="150" width="320" height="270" rx="22" fill="#eff6ff" stroke="#bfdbfe" stroke-width="2"/>
+    <circle cx="600" cy="210" r="30" fill="#1d4ed8"/><text x="600" y="221" font-size="30" class="b c w">2</text>
+    <text x="600" y="295" font-size="28" class="b c">믿을 수 있는 근거</text>
+    <text x="600" y="345" font-size="22" class="m c">의견이 아니라 자료, 실험,</text>
+    <text x="600" y="377" font-size="22" class="m c">분석 결과로 답한다</text>
+  </g>
+  <g>
+    <rect x="820" y="150" width="320" height="270" rx="22" fill="#eff6ff" stroke="#bfdbfe" stroke-width="2"/>
+    <circle cx="980" cy="210" r="30" fill="#1d4ed8"/><text x="980" y="221" font-size="30" class="b c w">3</text>
+    <text x="980" y="295" font-size="28" class="b c">확인할 수 있는 과정</text>
+    <text x="980" y="345" font-size="22" class="m c">방법을 공개해 누구나</text>
+    <text x="980" y="377" font-size="22" class="m c">따라 하고 검증할 수 있다</text>
+  </g>
+
+  <g fill="#1d4ed8">
+    <path d="M388 285 h36 v-12 l16 22 l-16 22 v-12 h-36 z"/>
+    <path d="M768 285 h36 v-12 l16 22 l-16 22 v-12 h-36 z"/>
+  </g>
+
+  <path d="M600 440 v34" stroke="#1d4ed8" stroke-width="4"/>
+  <path d="M586 470 l14 18 l14 -18 z" fill="#1d4ed8"/>
+  <rect x="60" y="500" width="1080" height="110" rx="22" fill="#1d4ed8"/>
+  <text x="600" y="547" font-size="30" class="b c w">세 가지를 갖춘 글 = 논문</text>
+  <text x="600" y="587" font-size="22" class="c" fill="#dbeafe" style="fill:#dbeafe">그 분야의 지식에 작더라도 새로운 것을 보탠다</text>
+</svg>

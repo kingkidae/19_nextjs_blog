@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <style>
+    text { font-family: 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif; fill: #111827; }
+    .b { font-weight: 700; } .m { fill: #4b5563; } .c { text-anchor: middle; } .w { fill: #ffffff; }
+  </style>
+  <rect width="1200" height="675" fill="#ffffff"/>
+  <text x="600" y="64" font-size="34" class="b c">감정을 말하지 말고 장면을 보여 주기</text>
+  <text x="220" y="128" font-size="22" class="m c b">감정을 말하면</text>
+  <text x="800" y="128" font-size="22" class="c b" style="fill:#1d4ed8">장면을 보여 주면</text>
+  <rect x="60" y="150" width="320" height="110" rx="18" fill="#f1f5f9"/>
+  <text x="220" y="214" font-size="28" class="m c">슬펐다</text>
+  <path d="M398 197 h30 v-10 l18 18 l-18 18 v-10 h-30 z" fill="#1d4ed8"/>
+  <rect x="460" y="150" width="680" height="110" rx="18" fill="#eff6ff" stroke="#bfdbfe" stroke-width="2"/>
+  <text x="800" y="214" font-size="26" class="b c">식은 국을 한 숟갈도 뜨지 못했다</text>
+  <rect x="60" y="290" width="320" height="110" rx="18" fill="#f1f5f9"/>
+  <text x="220" y="354" font-size="28" class="m c">외로웠다</text>
+  <path d="M398 337 h30 v-10 l18 18 l-18 18 v-10 h-30 z" fill="#1d4ed8"/>
+  <rect x="460" y="290" width="680" height="110" rx="18" fill="#eff6ff" stroke="#bfdbfe" stroke-width="2"/>
+  <text x="800" y="354" font-size="26" class="b c">하루 종일 휴대폰이 한 번도 울리지 않았다</text>
+  <rect x="60" y="430" width="320" height="110" rx="18" fill="#f1f5f9"/>
+  <text x="220" y="494" font-size="28" class="m c">봄이 왔다</text>
+  <path d="M398 477 h30 v-10 l18 18 l-18 18 v-10 h-30 z" fill="#1d4ed8"/>
+  <rect x="460" y="430" width="680" height="110" rx="18" fill="#eff6ff" stroke="#bfdbfe" stroke-width="2"/>
+  <text x="800" y="494" font-size="26" class="b c">운동화 끈에 벚꽃잎 하나가 걸려 있었다</text>
+  <text x="600" y="600" font-size="22" class="m c">독자는 장면을 보고 감정을 스스로 느낀다</text>
+</svg>

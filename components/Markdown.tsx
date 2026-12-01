@@ -20,8 +20,11 @@ export default function Markdown({ children }: { children: string }) {
           ),
           img: ({ src, alt }) =>
             typeof src === "string" ? (
-              // shortcut: 본문 이미지는 실제 크기를 몰라 16:9 로 예약 후 h-auto. 레이아웃 흔들림이 문제면 크기 필드 추가.
-              <Image src={src} alt={alt ?? ""} width={1200} height={675} sizes="(min-width: 896px) 832px, 100vw" className="h-auto w-full" />
+              // 휴대폰에서 도해 글씨가 작으므로 누르면 원본을 새 탭에서 연다
+              <a href={src} target="_blank" rel="noopener" className="block">
+                {/* shortcut: 본문 이미지는 실제 크기를 몰라 16:9 로 예약 후 h-auto. 레이아웃 흔들림이 문제면 크기 필드 추가. */}
+                <Image src={src} alt={alt ?? ""} width={1200} height={675} sizes="(min-width: 896px) 832px, 100vw" className="h-auto w-full" />
+              </a>
             ) : null,
         }}
       >

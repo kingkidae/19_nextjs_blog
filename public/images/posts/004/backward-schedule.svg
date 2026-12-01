@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <style>
+    text { font-family: 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif; fill: #111827; }
+    .b { font-weight: 700; } .m { fill: #4b5563; } .c { text-anchor: middle; } .r { text-anchor: end; }
+    .row { fill: #f8fafc; } .bar { fill: #60a5fa; } .tick { stroke: #e5e7eb; stroke-width: 1; }
+  </style>
+  <rect width="1200" height="675" fill="#ffffff"/>
+  <text x="600" y="58" font-size="32" class="b c">제출까지 26주 일정 예시</text>
+
+  <!-- 주(週) 눈금: x = 300 + (주-1) * 32, 1주 폭 32px -->
+  <g>
+    <line x1="300" y1="96" x2="300" y2="526" class="tick"/>
+    <line x1="428" y1="96" x2="428" y2="526" class="tick"/>
+    <line x1="588" y1="96" x2="588" y2="526" class="tick"/>
+    <line x1="748" y1="96" x2="748" y2="526" class="tick"/>
+    <line x1="908" y1="96" x2="908" y2="526" class="tick"/>
+    <line x1="1132" y1="96" x2="1132" y2="526" stroke="#dc2626" stroke-width="3"/>
+  </g>
+
+  <g>
+    <rect x="60" y="106" width="1072" height="48" class="row"/>
+    <text x="285" y="138" font-size="20" class="r">주제 정하기</text>
+    <rect x="300" y="114" width="92" height="32" rx="6" class="bar"/>
+
+    <text x="285" y="190" font-size="20" class="r">선행연구 검토</text>
+    <rect x="396" y="166" width="124" height="32" rx="6" class="bar"/>
+
+    <rect x="60" y="210" width="1072" height="48" class="row"/>
+    <text x="285" y="242" font-size="20" class="r">연구 설계·심의 준비</text>
+    <rect x="524" y="218" width="92" height="32" rx="6" class="bar"/>
+
+    <text x="285" y="294" font-size="20" class="r">자료 수집</text>
+    <rect x="620" y="270" width="156" height="32" rx="6" class="bar"/>
+
+    <rect x="60" y="314" width="1072" height="48" class="row"/>
+    <text x="285" y="346" font-size="20" class="r">분석, 방법·결과 쓰기</text>
+    <rect x="780" y="322" width="92" height="32" rx="6" class="bar"/>
+
+    <text x="285" y="398" font-size="20" class="r">논의·서론·초록 쓰기</text>
+    <rect x="876" y="374" width="92" height="32" rx="6" class="bar"/>
+
+    <rect x="60" y="418" width="1072" height="48" class="row"/>
+    <text x="285" y="450" font-size="20" class="r">피드백 반영·수정</text>
+    <rect x="972" y="426" width="92" height="32" rx="6" class="bar"/>
+
+    <text x="285" y="502" font-size="20" class="r">형식 점검·제출</text>
+    <rect x="1068" y="478" width="60" height="32" rx="6" fill="#1d4ed8"/>
+  </g>
+
+  <g font-size="18">
+    <text x="316" y="552" class="m c">1주</text>
+    <text x="444" y="552" class="m c">5주</text>
+    <text x="604" y="552" class="m c">10주</text>
+    <text x="764" y="552" class="m c">15주</text>
+    <text x="924" y="552" class="m c">20주</text>
+    <text x="1132" y="552" class="b c" style="fill:#dc2626">마감</text>
+  </g>
+
+  <!-- 계획 방향: 마감에서 거꾸로 -->
+  <path d="M1120 614 H330" stroke="#dc2626" stroke-width="4"/>
+  <path d="M332 602 L308 614 L332 626 Z" fill="#dc2626"/>
+  <rect x="560" y="592" width="340" height="44" rx="22" fill="#ffffff"/>
+  <text x="730" y="622" font-size="24" class="b c" style="fill:#dc2626">계획은 마감일부터 거꾸로</text>
+</svg>

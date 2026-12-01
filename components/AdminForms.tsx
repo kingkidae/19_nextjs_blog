@@ -3,6 +3,7 @@
 import { useActionState } from "react";
 import { deletePost, login, savePost, type FormState } from "@/app/admin/actions";
 import type { Post } from "@/lib/posts";
+import { CATEGORIES } from "@/lib/site";
 
 const input = "w-full rounded-md border border-border bg-background px-3 py-2";
 const label = "flex flex-col gap-1 text-sm font-medium";
@@ -53,17 +54,22 @@ export function PostForm({ post }: { post?: Post }) {
       </label>
       <label className={label}>
         slug (주소: /blog/slug)
-        <input name="slug" defaultValue={v("slug", post?.slug)} placeholder="비워 두면 제목으로 자동 생성 (예: 논문-초록-쓰는-법)" className={input} />
+        <input name="slug" defaultValue={v("slug", post?.slug)} placeholder="비워 두면 제목으로 자동 생성 (예: 블로그-제목-짓는-법)" className={input} />
         <span className="font-normal text-muted">한글 가능. 바꾸면 예전 주소는 새 주소로 자동 리다이렉트됩니다.</span>
       </label>
       <div className="grid gap-5 sm:grid-cols-2">
         <label className={label}>
           카테고리
-          <input name="category" required defaultValue={v("category", post?.category)} placeholder="예: 서론 쓰기" className={input} />
+          <select name="category" required defaultValue={v("category", post?.category)} className={input}>
+            <option value="">선택하세요</option>
+            {CATEGORIES.map((c) => (
+              <option key={c.name}>{c.name}</option>
+            ))}
+          </select>
         </label>
         <label className={label}>
           태그 (쉼표로 구분)
-          <input name="tags" defaultValue={v("tags", post?.tags.join(", "))} placeholder="초록, 학위논문" className={input} />
+          <input name="tags" defaultValue={v("tags", post?.tags.join(", "))} placeholder="문장, 퇴고" className={input} />
         </label>
       </div>
       <label className={label}>

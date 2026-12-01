@@ -44,10 +44,15 @@ body {
 .post-body ol { list-style: decimal; padding-left: 1.4em; }
 .post-body li + li { margin-top: 0.35em; }
 .post-body blockquote { border-left: 4px solid var(--border); padding-left: 1em; color: var(--muted); }
+/* 인용문 안의 줄바꿈은 그대로 표시 (시 예문의 행갈이를 살리기 위해) */
+.post-body blockquote p { white-space: pre-line; }
 .post-body code { font-family: ui-monospace, monospace; font-size: 0.9em; background: color-mix(in srgb, var(--foreground) 8%, transparent); padding: 0.1em 0.35em; border-radius: 4px; }
 .post-body pre { overflow-x: auto; padding: 1em; border-radius: 8px; background: color-mix(in srgb, var(--foreground) 6%, transparent); }
 .post-body pre code { background: none; padding: 0; }
-.post-body img { border-radius: 8px; }
+.post-body img { border-radius: 8px; border: 1px solid var(--border); }
+/* 이미지 바로 다음 줄의 *기울임 한 줄* 은 그림 설명(캡션)으로 표시 */
+.post-body p:has(> a > img) + p:has(> em:only-child) { margin-top: 0.5em; text-align: center; font-size: 0.9rem; color: var(--muted); }
+.post-body p:has(> a > img) + p > em:only-child { font-style: normal; }
 .post-body hr { border-color: var(--border); }
 .post-body table { width: 100%; border-collapse: collapse; font-size: 0.95rem; line-height: 1.6; }
 .post-body th, .post-body td { border: 1px solid var(--border); padding: 0.5em 0.75em; text-align: left; vertical-align: top; }

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <style>
+    text { font-family: 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif; fill: #111827; }
+    .b { font-weight: 700; } .m { fill: #4b5563; } .c { text-anchor: middle; } .w { fill: #ffffff; }
+  </style>
+  <rect width="1200" height="675" fill="#ffffff"/>
+  <text x="600" y="64" font-size="34" class="b c">도움이 되는 상품 리뷰의 4단 구성</text>
+  <rect x="50" y="110" width="242" height="330" rx="20" fill="#eff6ff" stroke="#bfdbfe" stroke-width="2"/>
+  <circle cx="171" cy="162" r="26" fill="#1d4ed8"/><text x="171" y="172" font-size="26" class="b c w">1</text>
+  <text x="171" y="236" font-size="28" class="b c">구매 이유</text>
+  <text x="171" y="320" font-size="22" class="m c">왜 이 제품을</text>
+  <text x="171" y="354" font-size="22" class="m c">골랐는지</text>
+  <path d="M300 267 h14 v-10 l14 18 l-14 18 v-10 h-14 z" fill="#1d4ed8"/>
+  <rect x="336" y="110" width="242" height="330" rx="20" fill="#eff6ff" stroke="#bfdbfe" stroke-width="2"/>
+  <circle cx="457" cy="162" r="26" fill="#1d4ed8"/><text x="457" y="172" font-size="26" class="b c w">2</text>
+  <text x="457" y="236" font-size="28" class="b c">사용 경험</text>
+  <text x="457" y="320" font-size="22" class="m c">언제, 어디서,</text>
+  <text x="457" y="354" font-size="22" class="m c">얼마나 써 봤는지</text>
+  <path d="M586 267 h14 v-10 l14 18 l-14 18 v-10 h-14 z" fill="#1d4ed8"/>
+  <rect x="622" y="110" width="242" height="330" rx="20" fill="#eff6ff" stroke="#bfdbfe" stroke-width="2"/>
+  <circle cx="743" cy="162" r="26" fill="#1d4ed8"/><text x="743" y="172" font-size="26" class="b c w">3</text>
+  <text x="743" y="236" font-size="28" class="b c">장점과 단점</text>
+  <text x="743" y="320" font-size="22" class="m c">구체적인 근거와</text>
+  <text x="743" y="354" font-size="22" class="m c">함께 솔직하게</text>
+  <path d="M872 267 h14 v-10 l14 18 l-14 18 v-10 h-14 z" fill="#1d4ed8"/>
+  <rect x="908" y="110" width="242" height="330" rx="20" fill="#eff6ff" stroke="#bfdbfe" stroke-width="2"/>
+  <circle cx="1029" cy="162" r="26" fill="#1d4ed8"/><text x="1029" y="172" font-size="26" class="b c w">4</text>
+  <text x="1029" y="236" font-size="28" class="b c">추천 대상</text>
+  <text x="1029" y="320" font-size="22" class="m c">누구에게 맞고</text>
+  <text x="1029" y="354" font-size="22" class="m c">누구에게 안 맞는지</text>
+  <rect x="50" y="470" width="1100" height="130" rx="20" fill="#1d4ed8"/>
+  <text x="600" y="545" font-size="27" class="b c w">읽는 사람이 '나에게 맞을까?'를 판단할 수 있게 쓴다</text>
+</svg>

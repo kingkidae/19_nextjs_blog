@@ -3,7 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { isAdminEmail, requireAdmin } from "@/lib/auth";
-import { IMAGE_HOSTS } from "@/lib/site";
+import { IMAGE_HOSTS, isCategory } from "@/lib/site";
 import { imagesWithoutAlt, imageUrls, isAllowedImage, toSlug } from "@/lib/slug";
 import { createAuthClient } from "@/lib/supabase";
 
@@ -48,8 +48,7 @@ export async function savePost(_: FormState, formData: FormData): Promise<FormSt
 
   if (!title) return fail("제목을 입력하세요.");
   if (!slug) return fail("slug를 만들 수 없습니다. 한글·영문·숫자가 들어간 제목이나 slug를 입력하세요.");
-  if (!category) return fail("카테고리를 입력하세요.");
-  if (/[/?#%\\]/.test(category)) return fail("카테고리에는 / ? # % \\ 를 쓸 수 없습니다.");
+  if (!isCategory(category)) return fail("카테고리를 목록에서 고르세요.");
   if (published && !excerpt) return fail("공개하려면 요약을 입력하세요. 검색 결과 설명으로 쓰입니다.");
 
   const noAlt = imagesWithoutAlt(content);
