@@ -1,5 +1,6 @@
--- Supabase 대시보드 > SQL Editor 에서 한 번 실행한다.
--- 실행 전 아래 'admin@example.com' 을 .env 의 ADMIN_EMAIL 과 같은 값으로 바꿀 것.
+-- 블로그 초기 스키마: 글, slug 리다이렉트, 예약 발행, 권한, 관리자.
+-- 적용: supabase db push --remote   (CLI 3.x 는 --remote 가 없으면 로컬 DB 에 적용)
+-- 이미 SQL Editor 로 같은 내용을 실행한 DB 에 적용해도 안전하도록 모두 if not exists / or replace 로 작성했다.
 
 create table if not exists public.posts (
   id uuid primary key default gen_random_uuid(),
@@ -39,7 +40,7 @@ begin
       on conflict (old_slug) do update set post_id = excluded.post_id;
     end if;
   end if;
-  -- 새 slug가 예전에 리다이렉트로 쓰이던 주소면 리다이렉트를 지워 이 글이 차지하게 한다
+  -- 새 slug 가 예전에 리다이렉트로 쓰이던 주소면 리다이렉트를 지워 이 글이 차지하게 한다
   delete from public.slug_redirects where old_slug = new.slug;
   return new;
 end;
@@ -50,7 +51,23 @@ create trigger posts_before_write
 before insert or update on public.posts
 for each row execute function public.posts_before_write();
 
--- RLS: 익명 사용자는 공개 글만 읽기, 관리자 이메일만 쓰기
+-- 관리자 판별. 관리자 이메일은 여기 한 곳에서만 정한다 (앱 쪽은 .env 의 ADMIN_EMAIL 과 같아야 한다).
+create or replace function public.is_admin()
+returns boolean
+language sql
+stable
+set search_path = ''
+as $$
+  select coalesce(lower(auth.jwt() ->> 'email'), '') = 'kidae1113@gmail.com';
+$$;
+
+-- Data API 역할에 테이블 권한 부여. 없으면 조회 시 42501 permission denied 가 난다.
+-- 실제 접근 범위는 아래 RLS 정책이 제한한다.
+grant usage on schema public to anon, authenticated;
+grant select on public.posts, public.slug_redirects to anon, authenticated;
+grant insert, update, delete on public.posts, public.slug_redirects to authenticated;
+grant execute on function public.is_admin() to anon, authenticated;
+
 alter table public.posts enable row level security;
 alter table public.slug_redirects enable row level security;
 
@@ -62,8 +79,8 @@ create policy "public read published" on public.posts
 drop policy if exists "admin all posts" on public.posts;
 create policy "admin all posts" on public.posts
   for all to authenticated
-  using ((auth.jwt() ->> 'email') = 'kidae1113@gmail.com')
-  with check ((auth.jwt() ->> 'email') = 'kidae1113@gmail.com');
+  using (public.is_admin())
+  with check (public.is_admin());
 
 drop policy if exists "public read redirects" on public.slug_redirects;
 create policy "public read redirects" on public.slug_redirects
@@ -72,5 +89,5 @@ create policy "public read redirects" on public.slug_redirects
 drop policy if exists "admin all redirects" on public.slug_redirects;
 create policy "admin all redirects" on public.slug_redirects
   for all to authenticated
-  using ((auth.jwt() ->> 'email') = 'kidae1113@gmail.com')
-  with check ((auth.jwt() ->> 'email') = 'kidae1113@gmail.com');
+  using (public.is_admin())
+  with check (public.is_admin());

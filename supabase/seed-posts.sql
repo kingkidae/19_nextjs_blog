@@ -1,5 +1,5 @@
 -- 자동 생성 파일: node scripts/posts-to-sql.mts > supabase/seed-posts.sql
--- Supabase 대시보드 > SQL Editor 에 붙여 넣고 실행한다. 여러 번 실행해도 안전하다.
+-- 적용: supabase db push --remote --include-seed  (supabase/config.toml 의 [db.seed] 에 등록됨). 여러 번 실행해도 안전하다.
 -- 같은 slug 가 있으면 원고 내용으로 덮어쓴다. 연재 글은 관리자 화면이 아니라 content/posts/*.md 에서 고칠 것.
 insert into public.posts (slug, title, excerpt, content, thumbnail, category, tags, published, created_at, updated_at) values
 ('논문이란-무엇인가', '논문이란 무엇인가: 리포트와 무엇이 다를까', '논문은 새로운 질문에 근거로 답하고 그 과정을 남이 검증할 수 있게 공개하는 글입니다. 리포트와의 차이, 논문이 갖춰야 할 4가지 조건을 처음 쓰는 사람 기준으로 정리했습니다.', '"논문을 써야 하는데 어디서부터 시작해야 할지 모르겠다"는 고민은 대부분 **논문이 정확히 어떤 글인지** 모르는 데서 시작합니다. ''논문 작성'' 시리즈는 논문을 처음 쓰는 사람을 위해 기초부터 하나씩 설명합니다. 첫 글에서는 논문이 무엇인지, 수업 시간에 쓰던 리포트와 무엇이 다른지부터 정리합니다.

@@ -22,7 +22,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="ko" className="h-full antialiased">
       <body className="flex min-h-full flex-col">
         <header className="border-b border-border">
-          <div className="mx-auto flex max-w-4xl items-center justify-between gap-4 px-4 py-4">
+          <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-4">
             <Link href="/" className="text-lg font-bold">
               {SITE_NAME}
             </Link>
@@ -31,7 +31,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             </a>
           </div>
         </header>
-        <div className="mx-auto w-full max-w-4xl flex-1 px-4 py-8 sm:py-12">{children}</div>
+        <div className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:py-12">{children}</div>
         <footer className="border-t border-border py-6 text-center text-sm text-muted">
           © {SITE_NAME}
         </footer>

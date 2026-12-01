@@ -18,6 +18,10 @@ export type Post = {
 
 export type PostSummary = Omit<Post, "content" | "published">;
 
+// Supabase 오류는 일반 객체라 화면에 내용이 잘려 보인다. 코드와 메시지가 보이는 Error 로 바꾼다.
+const dbError = (e: { code?: string; message: string; hint?: string | null }) =>
+  new Error(`Supabase 오류 ${e.code ?? ""}: ${e.message}${e.hint ? ` (힌트: ${e.hint})` : ""}`);
+
 const SUMMARY = "id, slug, title, excerpt, thumbnail, category, tags, created_at, updated_at";
 
 // 오류는 던진다: ISR 재생성 중 DB가 실패하면 빈 목록/404 대신 기존 페이지가 유지된다.
@@ -27,7 +31,7 @@ export async function getPublishedPosts(limit?: number): Promise<PostSummary[]> 
   let query = supabase.from("posts").select(SUMMARY).eq("published", true).order("created_at", { ascending: false });
   if (limit) query = query.limit(limit);
   const { data, error } = await query;
-  if (error) throw error;
+  if (error) throw dbError(error);
   return data;
 }
 
@@ -38,37 +42,42 @@ export async function getPostsByCategory(category: string): Promise<PostSummary[
     .eq("published", true)
     .eq("category", category)
     .order("created_at", { ascending: false });
-  if (error) throw error;
+  if (error) throw dbError(error);
   return data;
 }
 
-// 카테고리 이름과 그 카테고리의 마지막 수정일
-export async function getCategories(): Promise<{ name: string; updatedAt: string }[]> {
+export type CategorySummary = { name: string; updatedAt: string; count: number };
+
+// 공개 글이 있는 카테고리: 이름, 마지막 수정일, 글 수
+export async function getCategories(): Promise<CategorySummary[]> {
   const { data, error } = await supabase.from("posts").select("category, updated_at").eq("published", true);
-  if (error) throw error;
-  const latest = new Map<string, string>();
+  if (error) throw dbError(error);
+  const byName = new Map<string, CategorySummary>();
   for (const { category, updated_at } of data) {
-    if (!latest.has(category) || latest.get(category)! < updated_at) latest.set(category, updated_at);
+    const c = byName.get(category) ?? { name: category, updatedAt: updated_at, count: 0 };
+    c.count += 1;
+    if (c.updatedAt < updated_at) c.updatedAt = updated_at;
+    byName.set(category, c);
   }
   // CATEGORIES 에 정한 순서대로 (목록에 없는 이름은 뒤로)
   const order = (name: string) => {
     const i = CATEGORIES.findIndex((c) => c.name === name);
     return i === -1 ? CATEGORIES.length : i;
   };
-  return [...latest].map(([name, updatedAt]) => ({ name, updatedAt })).sort((a, b) => order(a.name) - order(b.name));
+  return [...byName.values()].sort((a, b) => order(a.name) - order(b.name));
 }
 
 // generateMetadata 와 페이지가 같은 요청에서 한 번만 조회하도록 cache
 export const getPost = cache(async (slug: string): Promise<Post | null> => {
   const { data, error } = await supabase.from("posts").select("*").eq("slug", slug).eq("published", true).maybeSingle();
-  if (error) throw error;
+  if (error) throw dbError(error);
   return data;
 });
 
 // 예전 slug 로 들어온 경우 현재 공개 글의 slug
 export async function getRedirectSlug(oldSlug: string): Promise<string | null> {
   const { data, error } = await supabase.from("slug_redirects").select("post_id").eq("old_slug", oldSlug).maybeSingle();
-  if (error) throw error;
+  if (error) throw dbError(error);
   if (!data) return null;
   const { data: post, error: postError } = await supabase
     .from("posts")
@@ -76,6 +85,6 @@ export async function getRedirectSlug(oldSlug: string): Promise<string | null> {
     .eq("id", data.post_id)
     .eq("published", true)
     .maybeSingle();
-  if (postError) throw postError;
+  if (postError) throw dbError(postError);
   return post?.slug ?? null;
 }

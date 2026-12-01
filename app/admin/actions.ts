@@ -63,7 +63,7 @@ export async function savePost(_: FormState, formData: FormData): Promise<FormSt
     : await supabase.from("posts").insert(row).select("id");
   if (error) return fail(error.code === "23505" ? `이미 사용 중인 slug입니다: ${slug}` : `저장 실패: ${error.message}`);
   // RLS 에 막히면 오류 없이 0행이 돌아온다
-  if (!data?.length) return fail("저장 권한이 없습니다. schema.sql 정책의 관리자 이메일을 확인하세요.");
+  if (!data?.length) return fail("저장 권한이 없습니다. supabase/migrations 의 is_admin() 이메일과 .env 의 ADMIN_EMAIL 이 같은지 확인하세요.");
 
   // 글 페이지·목록·카테고리·sitemap·RSS 를 모두 다시 생성 (바뀐 slug 의 옛 주소도 리다이렉트로 갱신)
   revalidatePath("/", "layout");

@@ -9,7 +9,7 @@
 2. 도해가 필요하면 `scripts/make-diagrams.mts` 에 데이터 추가 후 `node scripts/make-diagrams.mts`
 3. `node scripts/make-thumbnails.mts` (썸네일)
 4. `node scripts/posts-to-sql.mts > supabase/seed-posts.sql` (검사 포함)
-5. Supabase SQL Editor 에서 `supabase/seed-posts.sql` 실행
+5. `supabase db push --remote --include-seed` (스키마 마이그레이션 + 글 시드를 원격 DB 에 적용)
 
 ## 발행 일정 (12월)
 
