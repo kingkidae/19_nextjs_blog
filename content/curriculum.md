@@ -1,4 +1,6 @@
-# 연재 계획: 쉽게 쓰는 글쓰기 (매일 1편, 오전 9시 발행)
+# 연재 계획: 쉽게 쓰는 글쓰기
+
+> 2026-12-01: 준비한 25편을 모두 즉시 공개함 (아래 표의 날짜는 원래 예약 계획). 새 글은 publish_at 을 미래로 두면 그 시각에 자동 공개된다.
 
 카테고리를 번갈아 가며 매일 1편씩 발행한다. 각 카테고리는 "시작하는 법 → 바로 써먹는 핵심 기술" 순서로 기초부터 쌓는다.
 원고: `content/posts/NNN-slug.md` (발행 시각은 각 원고의 `publish_at`). 카테고리 목록: `lib/site.ts` 의 `CATEGORIES`.
@@ -9,7 +11,7 @@
 2. 도해가 필요하면 `scripts/make-diagrams.mts` 에 데이터 추가 후 `node scripts/make-diagrams.mts`
 3. `node scripts/make-thumbnails.mts` (썸네일)
 4. `node scripts/posts-to-sql.mts > supabase/seed-posts.sql` (검사 포함)
-5. `supabase db push --remote --include-seed` (스키마 마이그레이션 + 글 시드를 원격 DB 에 적용)
+5. `supabase db query --remote --yes --file supabase/seed-posts.sql` (글 반영. 스키마 변경은 `supabase db push --remote`)
 
 ## 발행 일정 (12월)
 
