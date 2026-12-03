@@ -3616,7 +3616,46 @@ STAR의 핵심입니다. **내가 직접 한 일**과 **왜 그렇게 했는지*
 
 *사진: [Mostafa Agami](https://unsplash.com/@mostafaalagami?utm_source=easy_writing_blog&utm_medium=referral) / [Unsplash](https://unsplash.com/?utm_source=easy_writing_blog&utm_medium=referral)*
 
-처음 쓴 문장이 “그 장면은 슬펐다”였다면, 오늘은 거기에 한 가지 감각만 더해 보세요. 입술의 떨림, 멈춘 숟가락, 창밖의 빗소리 중 하나면 충분해요. 완벽한 묘사는 나중에 다듬어도 돼요. 지금 필요한 건 독자가 인물의 감정을 설명이 아니라 경험하게 만드는 장면이에요. 그러니 다음 문장을 쓸 때 “무엇을 느꼈나”보다 “무엇을 보고 들었나”를 먼저 떠올려 보세요. 한 줄만 달라져도 글의 온도가 바뀝니다.', 'https://images.unsplash.com/photo-1651761409007-0395097c269d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTQ5NzU1fDB8MXxzZWFyY2h8MXx8bm90ZWJvb2slMjB3YXJtJTIwbGlnaHR8ZW58MXwwfHx8MTc5NjE4OTQyMnww&ixlib=rb-4.1.0&q=80&w=1080', '소설 쓰기', array['소설 쓰기', '소설쓰기', '감각묘사', '장면연출', '초보작가']::text[], true, '2026-12-02T14:30:24+09:00'::timestamptz, '2026-12-02T14:30:24+09:00'::timestamptz)
+처음 쓴 문장이 “그 장면은 슬펐다”였다면, 오늘은 거기에 한 가지 감각만 더해 보세요. 입술의 떨림, 멈춘 숟가락, 창밖의 빗소리 중 하나면 충분해요. 완벽한 묘사는 나중에 다듬어도 돼요. 지금 필요한 건 독자가 인물의 감정을 설명이 아니라 경험하게 만드는 장면이에요. 그러니 다음 문장을 쓸 때 “무엇을 느꼈나”보다 “무엇을 보고 들었나”를 먼저 떠올려 보세요. 한 줄만 달라져도 글의 온도가 바뀝니다.', 'https://images.unsplash.com/photo-1651761409007-0395097c269d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTQ5NzU1fDB8MXxzZWFyY2h8MXx8bm90ZWJvb2slMjB3YXJtJTIwbGlnaHR8ZW58MXwwfHx8MTc5NjE4OTQyMnww&ixlib=rb-4.1.0&q=80&w=1080', '소설 쓰기', array['소설 쓰기', '소설쓰기', '감각묘사', '장면연출', '초보작가']::text[], true, '2026-12-02T14:30:24+09:00'::timestamptz, '2026-12-02T14:30:24+09:00'::timestamptz),
+('시-초보-첫문장-마지막문장', '시 초보를 위한 첫문장과 마지막문장 잡기', '시를 쓰다가 첫 줄에서 멈추는 분들을 위해 첫문장과 마지막문장을 먼저 정하는 방법을 알려 드려요. 거창한 문장이 아니어도 괜찮아요. 오늘 눈에 들어온 장면 하나로 시작해 보세요.', '![서론 - a pen sitting on top of a table next to a light](https://images.unsplash.com/photo-1642262860616-86636cf0ee76?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTQ5NzU1fDB8MXxzZWFyY2h8Mnx8bm90ZWJvb2slMjBwZW4lMjB3aW5kb3clMjBsaWdodHxlbnwxfDB8fHwxNzk2MjkxODExfDA&ixlib=rb-4.1.0&q=80&w=1080)
+
+*사진: [Sunrise King](https://unsplash.com/@sunriseking?utm_source=easy_writing_blog&utm_medium=referral) / [Unsplash](https://unsplash.com/?utm_source=easy_writing_blog&utm_medium=referral)*
+
+> **오늘의 주제** 시의 첫문장과 마지막문장을 먼저 정해 두면 중간 장면은 훨씬 자연스럽게 채울 수 있다.
+
+시를 쓰려고 공책을 펼치면, 첫 줄에서 멈추는 순간이 자주 와요. 무엇부터 써야 할지 몰라 하얀 여백만 바라보다 일어나기도 하죠. 그럴 때일수록 첫문장을 아주 작게 정해 두면 좋아요. 거창한 문장이 아니어도 괜찮아요. 오늘 창가에 놓인 컵이 식어 가는 모습, 가방끈에 남은 빗방울 같은 장면을 한 줄로 옮겨 보세요. 첫문장은 시 전체의 방향을 정하는 표지판이에요. 이 한 줄이 있으면 중간은 생각보다 천천히 채워져요.
+
+## 첫문장은 장면 하나로
+
+![첫문장은 장면 하나로 - a cup on a table](https://images.unsplash.com/photo-1670217470538-e442d7d5ec10?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTQ5NzU1fDB8MXxzZWFyY2h8MXx8Y29mZmVlJTIwY3VwJTIwd2luZG93fGVufDF8MHx8fDE3OTYyOTE4MTF8MA&ixlib=rb-4.1.0&q=80&w=1080)
+
+*사진: [sq lim](https://unsplash.com/@sql?utm_source=easy_writing_blog&utm_medium=referral) / [Unsplash](https://unsplash.com/?utm_source=easy_writing_blog&utm_medium=referral)*
+
+첫문장을 쓸 때는 감정을 바로 꺼내지 마세요. “슬펐다” 같은 말 대신, 그 감정이 남긴 장면을 적어요. 예를 들어 “눈물이 났다”보다 “고개를 숙인 채 핸드폰만 만지작거렸다”가 훨씬 구체적이에요. 독자는 설명보다 장면을 더 오래 기억하거든요. 오늘 눈에 들어온 사물 하나만 골라 보세요. 컵, 우산, 지하철 손잡이처럼 사소해도 괜찮아요. 그 사물에 지금 일어난 작은 변화를 붙이면 첫문장이 됩니다.
+
+## 마지막 문장은 여운으로
+
+![마지막 문장은 여운으로 - fountain pen on spiral book](https://images.unsplash.com/photo-1471107340929-a87cd0f5b5f3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTQ5NzU1fDB8MXxzZWFyY2h8MXx8Y2xvc2VkJTIwbm90ZWJvb2slMjBwZW58ZW58MXwwfHx8MTc5NjI5MTgxMXww&ixlib=rb-4.1.0&q=80&w=1080)
+
+*사진: [Aaron Burden](https://unsplash.com/@aaronburden?utm_source=easy_writing_blog&utm_medium=referral) / [Unsplash](https://unsplash.com/?utm_source=easy_writing_blog&utm_medium=referral)*
+
+마지막 문장은 뜻을 다 설명하기보다 여운을 남기는 쪽이 좋아요. “그래서 나는 행복했다”처럼 감정을 정리하기보다, 앞에서 본 장면을 한 번 더 돌려놓아요. 예를 들어 “식어 가던 컵에 아직 김 한 줄이 남아 있었다” 같은 문장이에요. 그러면 독자가 잠시 멈춰 자기 장면을 떠올리게 되죠. 마지막 문장을 다 쓰고 나서 설명을 덧붙이고 싶다면 한 번 지워 보세요. 지우고 나서 남는 느낌이 대개 더 오래 갑니다.
+
+## 중간은 두세 장면만
+
+![중간은 두세 장면만 - white spiral notebook on brown wooden table](https://images.unsplash.com/photo-1612367980327-7454a7276aa7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTQ5NzU1fDB8MXxzZWFyY2h8Mnx8bm90ZWJvb2slMjBwYWdlcyUyMHBlbnxlbnwxfDB8fHwxNzk2MjkxODEyfDA&ixlib=rb-4.1.0&q=80&w=1080)
+
+*사진: [Kelly Sikkema](https://unsplash.com/@kellysikkema?utm_source=easy_writing_blog&utm_medium=referral) / [Unsplash](https://unsplash.com/?utm_source=easy_writing_blog&utm_medium=referral)*
+
+첫문장과 마지막문장을 먼저 잡아 두면 중간은 생각보다 자유로워요. 처음부터 끝까지 줄거리를 짜려고 하면 오히려 손이 멈춰요. 대신 떠오르는 장면을 두세 개만 골라 첫문장과 마지막문장 사이에 놓아 보세요. 예를 들어 창밖의 빗소리, 식탁 위의 빈 접시, 현관에서 벗은 우산 같은 것들이에요. 장면과 장면 사이에는 짧게 숨을 쉴 틈을 두어도 좋아요. 모든 순간을 넣으려 하지 말고, 가장 선명한 장면만 남기는 편이 시를 더 깊게 만듭니다.
+
+## 오늘 한 줄에서 시작하기
+
+![오늘 한 줄에서 시작하기 - opened notebook](https://images.unsplash.com/photo-1554757387-fa0367573d09?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTQ5NzU1fDB8MXxzZWFyY2h8Mnx8bm90ZWJvb2slMjBvcGVuJTIwd2luZG93fGVufDF8MHx8fDE3OTYyOTE4MTJ8MA&ixlib=rb-4.1.0&q=80&w=1080)
+
+*사진: [Ashley West Edwards](https://unsplash.com/@ashleywedwards?utm_source=easy_writing_blog&utm_medium=referral) / [Unsplash](https://unsplash.com/?utm_source=easy_writing_blog&utm_medium=referral)*
+
+처음 공책 앞에서 멈췄던 순간을 떠올려 보세요. 그때는 첫문장이 없어서 더 막막했어요. 이제 첫문장 하나만 적어 두면 돼요. 완벽하게 쓰려고 하지 말고, 오늘 본 장면 하나를 문장으로 옮겨 보세요. 그 한 줄이 문을 열면 중간은 조금씩 채워지고, 마지막 문장도 자연스럽게 떠오릅니다. 첫문장은 시가 시작되는 자리이자 독자를 장면 안으로 데려오는 초대장이에요. 오늘 한 줄만 남겨도 시는 충분히 시작되었어요.', 'https://images.unsplash.com/photo-1642262860616-86636cf0ee76?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTQ5NzU1fDB8MXxzZWFyY2h8Mnx8bm90ZWJvb2slMjBwZW4lMjB3aW5kb3clMjBsaWdodHxlbnwxfDB8fHwxNzk2MjkxODExfDA&ixlib=rb-4.1.0&q=80&w=1080', '시 쓰기', array['시 쓰기', '시쓰기', '첫문장', '마지막문장', '초보글쓰기']::text[], true, '2026-12-03T18:56:52+09:00'::timestamptz, '2026-12-03T18:56:52+09:00'::timestamptz)
 on conflict (slug) do update set
   title = excluded.title,
   excerpt = excluded.excerpt,
